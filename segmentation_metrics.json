@@ -1,0 +1,175 @@
+{
+  "dataset": "Oxford-IIIT Pet (7 349 images, 3-class pixel trimap segmentation)",
+  "img_size": 224,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "splits": {
+    "train": 3128,
+    "val": 552,
+    "test": 3669
+  },
+  "models": {
+    "unet_resnet18_ce": {
+      "encoder": "resnet18",
+      "epochs": 8,
+      "params_m": 14.33,
+      "train_sec": 148.4,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5598,
+          "val_miou": 0.7114,
+          "val_dice": 0.814
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.3422,
+          "val_miou": 0.7769,
+          "val_dice": 0.8633
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.2557,
+          "val_miou": 0.7804,
+          "val_dice": 0.8664
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.2113,
+          "val_miou": 0.7883,
+          "val_dice": 0.8719
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.1843,
+          "val_miou": 0.7926,
+          "val_dice": 0.8746
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.1689,
+          "val_miou": 0.7916,
+          "val_dice": 0.8737
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.1582,
+          "val_miou": 0.794,
+          "val_dice": 0.8754
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.1528,
+          "val_miou": 0.7946,
+          "val_dice": 0.8758
+        }
+      ],
+      "miou_3class": 0.8002,
+      "mdice_3class": 0.8805,
+      "pixel_acc": 0.9308,
+      "pet_fg_iou": 0.9111,
+      "pet_fg_dice": 0.9535,
+      "class_iou": {
+        "foreground": 0.8785,
+        "background": 0.9354,
+        "boundary": 0.5867
+      }
+    },
+    "unet_resnet34_hybrid": {
+      "encoder": "resnet34",
+      "epochs": 8,
+      "params_m": 24.44,
+      "train_sec": 232.7,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.4437,
+          "val_miou": 0.7742,
+          "val_dice": 0.8612
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.279,
+          "val_miou": 0.7855,
+          "val_dice": 0.87
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.2248,
+          "val_miou": 0.7938,
+          "val_dice": 0.8752
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.1964,
+          "val_miou": 0.7963,
+          "val_dice": 0.877
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.1793,
+          "val_miou": 0.8025,
+          "val_dice": 0.8816
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.1698,
+          "val_miou": 0.8036,
+          "val_dice": 0.8825
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.1623,
+          "val_miou": 0.808,
+          "val_dice": 0.8853
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.1593,
+          "val_miou": 0.8082,
+          "val_dice": 0.8854
+        }
+      ],
+      "miou_3class": 0.8161,
+      "mdice_3class": 0.8916,
+      "pixel_acc": 0.9365,
+      "pet_fg_iou": 0.922,
+      "pet_fg_dice": 0.9594,
+      "class_iou": {
+        "foreground": 0.8879,
+        "background": 0.9428,
+        "boundary": 0.6175
+      }
+    }
+  },
+  "improvements": {
+    "miou_gain_pp": 1.59,
+    "mdice_gain_pp": 1.11,
+    "fg_iou_gain_pp": 1.09,
+    "boundary_iou_gain_pp": 3.08
+  },
+  "onnx_benchmark": {
+    "max_abs_diff_pt_vs_onnx_fp32": 8.76e-06,
+    "onnx_fp32_subset_miou": 0.812,
+    "pytorch_fp32_cpu": {
+      "p50_ms": 105.8,
+      "p95_ms": 109.89,
+      "fps": 9.4,
+      "size_mb": 93.2
+    },
+    "onnx_fp32_cpu": {
+      "p50_ms": 68.82,
+      "p95_ms": 70.17,
+      "fps": 14.6,
+      "size_mb": 93.2
+    },
+    "onnx_int8_cpu": {
+      "p50_ms": 1682.37,
+      "p95_ms": 2066.43,
+      "fps": 0.6,
+      "size_mb": 23.4
+    },
+    "speedup_fp32_vs_pytorch": 1.54,
+    "speedup_int8_vs_pytorch": 0.06,
+    "size_reduction_pct": 74.9
+  }
+}
